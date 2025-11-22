@@ -13,7 +13,15 @@
 
         body {
             font-family: 'Georgia', serif;
-            background: linear-gradient(135deg, #fff5e6 0%, #ffd9a0 25%, #ffb88c 50%, #ffa07a 75%, #ff9478 100%);
+            background: linear-gradient(135deg, 
+                #ffe6f0 0%, 
+                #ffc9e0 15%, 
+                #ffb3d9 30%,
+                #ff9ec7 45%,
+                #ff89b5 60%,
+                #ff74a3 75%,
+                #ff5f91 90%,
+                #ff4a7f 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -31,17 +39,17 @@
             width: 100%;
             height: 100%;
             background-image: 
-                radial-gradient(circle at 20% 50%, rgba(255, 160, 122, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 140, 105, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(255, 180, 150, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 60% 60%, rgba(255, 200, 180, 0.2) 0%, transparent 50%);
+                radial-gradient(circle at 20% 50%, rgba(255, 105, 180, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 20, 147, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 182, 193, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 60% 60%, rgba(255, 192, 203, 0.3) 0%, transparent 50%);
             animation: backgroundShift 15s ease-in-out infinite;
             pointer-events: none;
         }
 
         @keyframes backgroundShift {
             0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
-            50% { opacity: 0.8; transform: scale(1.1) rotate(2deg); }
+            50% { opacity: 0.9; transform: scale(1.1) rotate(3deg); }
         }
 
         .floating-petals {
@@ -55,15 +63,38 @@
 
         .petal {
             position: absolute;
-            font-size: 22px;
+            font-size: 24px;
             animation: fall linear infinite;
-            opacity: 0.7;
-            filter: drop-shadow(0 2px 4px rgba(255, 160, 122, 0.3));
+            opacity: 0.8;
+            filter: drop-shadow(0 3px 6px rgba(255, 105, 180, 0.4));
         }
 
         @keyframes fall {
             to {
                 transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        .shooting-star {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: linear-gradient(90deg, #fff, transparent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            animation: shootingStar 2s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes shootingStar {
+            0% {
+                transform: translateX(0) translateY(0) rotate(-45deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(300px) translateY(300px) rotate(-45deg);
+                opacity: 0;
             }
         }
 
@@ -76,14 +107,14 @@
         }
 
         .snoopy {
-            font-size: 80px;
-            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+            font-size: 90px;
+            filter: drop-shadow(0 6px 18px rgba(255, 20, 147, 0.5));
             animation: snoopyWave 2s ease-in-out infinite;
         }
 
         @keyframes snoopyFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
         }
 
         @keyframes snoopyWave {
@@ -93,47 +124,47 @@
 
         .snoopy-heart {
             position: absolute;
-            top: -20px;
-            right: -10px;
-            font-size: 30px;
+            top: -25px;
+            right: -15px;
+            font-size: 35px;
             animation: heartBeat 1.5s ease-in-out infinite;
         }
 
         @keyframes heartBeat {
             0%, 100% { transform: scale(1); }
-            25%, 75% { transform: scale(1.2); }
-            50% { transform: scale(0.9); }
+            25%, 75% { transform: scale(1.3); }
+            50% { transform: scale(0.85); }
         }
 
         .card {
             background: rgba(255, 255, 255, 0.98);
             max-width: 900px;
             width: 100%;
-            border-radius: 40px;
+            border-radius: 45px;
             box-shadow: 
-                0 40px 100px rgba(0,0,0,0.4), 
-                0 0 60px rgba(255, 160, 122, 0.5),
-                inset 0 0 30px rgba(255, 240, 230, 0.5);
+                0 45px 120px rgba(255, 20, 147, 0.5), 
+                0 0 80px rgba(255, 105, 180, 0.6),
+                inset 0 0 40px rgba(255, 240, 245, 0.6);
             overflow: hidden;
             position: relative;
             z-index: 2;
-            backdrop-filter: blur(10px);
-            border: 3px solid rgba(255, 160, 122, 0.4);
+            backdrop-filter: blur(12px);
+            border: 4px solid rgba(255, 105, 180, 0.5);
             animation: cardGlow 3s ease-in-out infinite;
         }
 
         @keyframes cardGlow {
             0%, 100% { 
                 box-shadow: 
-                    0 40px 100px rgba(0,0,0,0.4), 
-                    0 0 60px rgba(255, 160, 122, 0.5),
-                    inset 0 0 30px rgba(255, 240, 230, 0.5);
+                    0 45px 120px rgba(255, 20, 147, 0.5), 
+                    0 0 80px rgba(255, 105, 180, 0.6),
+                    inset 0 0 40px rgba(255, 240, 245, 0.6);
             }
             50% { 
                 box-shadow: 
-                    0 40px 100px rgba(0,0,0,0.4), 
-                    0 0 100px rgba(255, 160, 122, 0.8),
-                    inset 0 0 50px rgba(255, 240, 230, 0.8);
+                    0 45px 120px rgba(255, 20, 147, 0.7), 
+                    0 0 120px rgba(255, 105, 180, 0.9),
+                    inset 0 0 60px rgba(255, 240, 245, 0.9);
             }
         }
 
@@ -142,12 +173,12 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 40px;
+            height: 50px;
             background: linear-gradient(90deg, 
                 transparent 0%, 
-                rgba(255, 160, 122, 0.2) 20%, 
-                rgba(255, 140, 105, 0.2) 50%, 
-                rgba(255, 160, 122, 0.2) 80%, 
+                rgba(255, 105, 180, 0.3) 20%, 
+                rgba(255, 20, 147, 0.3) 50%, 
+                rgba(255, 105, 180, 0.3) 80%, 
                 transparent 100%);
             display: flex;
             justify-content: space-around;
@@ -156,8 +187,9 @@
         }
 
         .heart-garland span {
-            font-size: 25px;
+            font-size: 28px;
             animation: heartGarland 2s ease-in-out infinite;
+            filter: drop-shadow(0 2px 6px rgba(255, 20, 147, 0.4));
         }
 
         .heart-garland span:nth-child(even) {
@@ -166,12 +198,18 @@
 
         @keyframes heartGarland {
             0%, 100% { transform: scale(1) translateY(0); }
-            50% { transform: scale(1.3) translateY(-5px); }
+            50% { transform: scale(1.4) translateY(-8px); }
         }
 
         .header {
-            background: linear-gradient(135deg, #ff9a8b 0%, #ff6a88 25%, #ff99ac 50%, #ffc3a0 75%, #ffafbd 100%);
-            padding: 60px 30px 50px;
+            background: linear-gradient(135deg, 
+                #ff1493 0%, 
+                #ff69b4 20%, 
+                #ff85c1 40%, 
+                #ffa0ce 60%, 
+                #ffb6db 80%, 
+                #ffc9e5 100%);
+            padding: 65px 35px 55px;
             text-align: center;
             position: relative;
             overflow: hidden;
@@ -180,23 +218,23 @@
         .header::before {
             content: '❤️';
             position: absolute;
-            font-size: 150px;
-            opacity: 0.2;
-            top: -40px;
-            right: -40px;
+            font-size: 180px;
+            opacity: 0.25;
+            top: -50px;
+            right: -50px;
             animation: float 6s ease-in-out infinite, rotate 20s linear infinite;
-            filter: blur(2px);
+            filter: blur(3px);
         }
 
         .header::after {
             content: '🌹';
             position: absolute;
-            font-size: 120px;
-            opacity: 0.2;
-            bottom: -30px;
-            left: -30px;
+            font-size: 150px;
+            opacity: 0.25;
+            bottom: -40px;
+            left: -40px;
             animation: float 8s ease-in-out infinite, rotate 25s linear infinite reverse;
-            filter: blur(2px);
+            filter: blur(3px);
         }
 
         .header-hearts {
@@ -210,19 +248,19 @@
 
         .header-hearts span {
             position: absolute;
-            font-size: 20px;
-            opacity: 0.3;
+            font-size: 24px;
+            opacity: 0.35;
             animation: floatInHeader 6s ease-in-out infinite;
         }
 
         @keyframes floatInHeader {
-            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
-            50% { transform: translateY(-30px) rotate(180deg); opacity: 0.6; }
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.35; }
+            50% { transform: translateY(-35px) rotate(180deg); opacity: 0.7; }
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-25px) rotate(15deg); }
+            50% { transform: translateY(-30px) rotate(20deg); }
         }
 
         @keyframes rotate {
@@ -232,96 +270,115 @@
 
         h1 {
             color: #fff;
-            font-size: 3.5em;
-            margin-bottom: 20px;
+            font-size: 4em;
+            margin-bottom: 25px;
             text-shadow: 
-                4px 4px 8px rgba(0,0,0,0.4), 
-                0 0 30px rgba(255, 255, 255, 0.6),
-                0 0 50px rgba(255, 160, 122, 0.5);
+                5px 5px 10px rgba(0,0,0,0.5), 
+                0 0 40px rgba(255, 255, 255, 0.7),
+                0 0 60px rgba(255, 105, 180, 0.6);
             position: relative;
             z-index: 1;
             animation: titlePulse 2s ease-in-out infinite;
-            letter-spacing: 3px;
+            letter-spacing: 4px;
         }
 
         @keyframes titlePulse {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
+            50% { transform: scale(1.05); }
         }
 
         .subtitle {
             color: #fff;
-            font-size: 1.5em;
+            font-size: 1.6em;
             font-style: italic;
-            opacity: 0.95;
+            opacity: 0.98;
             position: relative;
             z-index: 1;
-            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
-            letter-spacing: 2px;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+            letter-spacing: 3px;
             animation: subtitleGlow 3s ease-in-out infinite;
         }
 
         @keyframes subtitleGlow {
-            0%, 100% { text-shadow: 2px 2px 6px rgba(0,0,0,0.3); }
-            50% { text-shadow: 2px 2px 6px rgba(0,0,0,0.3), 0 0 20px rgba(255, 255, 255, 0.8); }
+            0%, 100% { text-shadow: 3px 3px 8px rgba(0,0,0,0.4); }
+            50% { text-shadow: 3px 3px 8px rgba(0,0,0,0.4), 0 0 25px rgba(255, 255, 255, 0.9); }
         }
 
         .content {
-            padding: 70px 60px;
-            line-height: 2.1;
-            color: #333;
-            font-size: 1.15em;
+            padding: 75px 65px;
+            line-height: 2.2;
+            color: #2d2d2d;
+            font-size: 1.18em;
             text-align: justify;
             position: relative;
             background: linear-gradient(180deg, 
                 rgba(255,255,255,0) 0%, 
-                rgba(255,242,230,0.4) 25%,
-                rgba(255,240,235,0.5) 50%,
-                rgba(255,242,230,0.4) 75%,
+                rgba(255,240,245,0.5) 20%,
+                rgba(255,228,238,0.6) 40%,
+                rgba(255,240,245,0.5) 60%,
+                rgba(255,228,238,0.4) 80%,
                 rgba(255,255,255,0) 100%);
         }
 
         .content p {
-            margin-bottom: 30px;
-            text-indent: 35px;
+            margin-bottom: 35px;
+            text-indent: 40px;
             position: relative;
             animation: fadeIn 1s ease-in;
-            padding: 15px;
-            border-radius: 10px;
-            transition: all 0.3s ease;
+            padding: 18px;
+            border-radius: 12px;
+            transition: all 0.4s ease;
         }
 
         .content p:hover {
-            background: rgba(255, 240, 230, 0.5);
-            transform: translateX(5px);
+            background: linear-gradient(135deg, 
+                rgba(255, 240, 245, 0.6) 0%, 
+                rgba(255, 228, 238, 0.7) 100%);
+            transform: translateX(8px);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.2);
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(25px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .content p::first-letter {
-            font-size: 2em;
-            color: #ff6b6b;
+            font-size: 2.2em;
+            color: #ff1493;
             font-weight: bold;
             float: left;
-            margin-right: 5px;
-            line-height: 0.8;
-            text-shadow: 2px 2px 4px rgba(255, 107, 107, 0.3);
+            margin-right: 8px;
+            line-height: 0.75;
+            text-shadow: 3px 3px 6px rgba(255, 20, 147, 0.4);
         }
 
         .decorative-element {
             position: absolute;
-            font-size: 60px;
-            opacity: 0.15;
+            font-size: 70px;
+            opacity: 0.18;
             animation: pulse 4s ease-in-out infinite;
-            filter: drop-shadow(0 0 15px rgba(255, 160, 122, 0.6));
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.7));
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 0.15; transform: scale(1) rotate(0deg); }
-            50% { opacity: 0.3; transform: scale(1.2) rotate(15deg); }
+            0%, 100% { opacity: 0.18; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.35; transform: scale(1.25) rotate(20deg); }
+        }
+
+        .glitter {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+            animation: glitterTwinkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes glitterTwinkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.5); }
         }
 
         .flower1 { top: 80px; right: 40px; animation-delay: 0s; }
@@ -335,22 +392,22 @@
         .butterfly2 { bottom: 450px; left: 70px; animation-delay: 2.2s; }
 
         .divider {
-            width: 70%;
-            height: 3px;
+            width: 75%;
+            height: 4px;
             background: linear-gradient(90deg, 
                 transparent, 
-                rgba(255, 140, 105, 0.3),
-                #ff8c69, 
-                rgba(255, 140, 105, 0.3),
+                rgba(255, 20, 147, 0.4),
+                #ff1493, 
+                rgba(255, 20, 147, 0.4),
                 transparent);
-            margin: 40px auto;
+            margin: 45px auto;
             position: relative;
             animation: dividerGlow 2s ease-in-out infinite;
         }
 
         @keyframes dividerGlow {
-            0%, 100% { filter: drop-shadow(0 0 3px rgba(255, 140, 105, 0.3)); }
-            50% { filter: drop-shadow(0 0 8px rgba(255, 140, 105, 0.8)); }
+            0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 20, 147, 0.4)); }
+            50% { filter: drop-shadow(0 0 12px rgba(255, 20, 147, 0.9)); }
         }
 
         .divider::before {
@@ -360,16 +417,16 @@
             top: 50%;
             transform: translate(-50%, -50%);
             background: white;
-            padding: 8px;
-            font-size: 24px;
+            padding: 10px;
+            font-size: 28px;
             border-radius: 50%;
-            box-shadow: 0 0 20px rgba(255, 160, 122, 0.5);
+            box-shadow: 0 0 25px rgba(255, 105, 180, 0.6);
             animation: dividerHeartBeat 1.5s ease-in-out infinite;
         }
 
         @keyframes dividerHeartBeat {
             0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.2); }
+            50% { transform: translate(-50%, -50%) scale(1.3); }
         }
 
         .divider::after {
@@ -378,27 +435,28 @@
             right: 15%;
             top: 50%;
             transform: translateY(-50%);
-            font-size: 18px;
+            font-size: 22px;
             animation: sparkle 2s ease-in-out infinite;
         }
 
         @keyframes sparkle {
-            0%, 100% { opacity: 0.3; transform: translateY(-50%) scale(1); }
-            50% { opacity: 1; transform: translateY(-50%) scale(1.3); }
+            0%, 100% { opacity: 0.4; transform: translateY(-50%) scale(1) rotate(0deg); }
+            50% { opacity: 1; transform: translateY(-50%) scale(1.4) rotate(180deg); }
         }
 
         .footer {
             background: linear-gradient(135deg, 
-                #fff5e6 0%, 
-                #ffd9a0 25%, 
-                #ffb88c 50%,
-                #ffd9a0 75%,
-                #fff5e6 100%);
-            padding: 50px 30px;
+                #ffe6f0 0%, 
+                #ffc9e0 20%, 
+                #ffb3d9 40%,
+                #ffc9e0 60%,
+                #ffd6e7 80%,
+                #ffe6f0 100%);
+            padding: 55px 35px;
             text-align: center;
             font-style: italic;
-            color: #666;
-            border-top: 4px solid #ff8c69;
+            color: #555;
+            border-top: 5px solid #ff1493;
             position: relative;
             overflow: hidden;
         }
@@ -412,7 +470,7 @@
             height: 100%;
             background: linear-gradient(90deg, 
                 transparent, 
-                rgba(255, 255, 255, 0.4), 
+                rgba(255, 255, 255, 0.5), 
                 transparent);
             animation: shine 3s infinite;
         }
@@ -422,48 +480,51 @@
         }
 
         .footer-text {
-            font-size: 1.5em;
-            color: #ff6b6b;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
-            margin-bottom: 20px;
+            font-size: 1.6em;
+            color: #ff1493;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
             position: relative;
             z-index: 1;
             animation: footerTextGlow 2s ease-in-out infinite;
         }
 
         @keyframes footerTextGlow {
-            0%, 100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.15); }
-            50% { text-shadow: 2px 2px 4px rgba(0,0,0,0.15), 0 0 20px rgba(255, 107, 107, 0.6); }
+            0%, 100% { text-shadow: 3px 3px 6px rgba(0,0,0,0.2); }
+            50% { text-shadow: 3px 3px 6px rgba(0,0,0,0.2), 0 0 25px rgba(255, 20, 147, 0.7); }
         }
 
         .date {
             display: inline-block;
-            margin-top: 20px;
-            padding: 18px 40px;
-            background: linear-gradient(135deg, #ffffff 0%, #fff5f0 100%);
-            border-radius: 40px;
+            margin-top: 25px;
+            padding: 20px 45px;
+            background: linear-gradient(135deg, 
+                #ffffff 0%, 
+                #fff0f5 50%,
+                #ffe4f0 100%);
+            border-radius: 50px;
             box-shadow: 
-                0 8px 20px rgba(0,0,0,0.2), 
-                0 0 40px rgba(255, 160, 122, 0.5),
-                inset 0 0 20px rgba(255, 240, 230, 0.5);
-            color: #ff6b6b;
+                0 10px 25px rgba(0,0,0,0.25), 
+                0 0 50px rgba(255, 105, 180, 0.6),
+                inset 0 0 25px rgba(255, 240, 245, 0.6);
+            color: #ff1493;
             font-weight: bold;
-            font-size: 1.2em;
+            font-size: 1.3em;
             position: relative;
             z-index: 1;
             animation: dateGlow 2s ease-in-out infinite;
-            letter-spacing: 2px;
-            border: 2px solid rgba(255, 160, 122, 0.3);
+            letter-spacing: 3px;
+            border: 3px solid rgba(255, 20, 147, 0.4);
         }
 
         @keyframes dateGlow {
             0%, 100% { 
-                box-shadow: 0 8px 20px rgba(0,0,0,0.2), 0 0 40px rgba(255, 160, 122, 0.5), inset 0 0 20px rgba(255, 240, 230, 0.5);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.25), 0 0 50px rgba(255, 105, 180, 0.6), inset 0 0 25px rgba(255, 240, 245, 0.6);
                 transform: scale(1);
             }
             50% { 
-                box-shadow: 0 8px 20px rgba(0,0,0,0.2), 0 0 60px rgba(255, 160, 122, 0.9), inset 0 0 30px rgba(255, 240, 230, 0.8);
-                transform: scale(1.05);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.25), 0 0 70px rgba(255, 105, 180, 1), inset 0 0 40px rgba(255, 240, 245, 0.9);
+                transform: scale(1.08);
             }
         }
 
@@ -478,23 +539,23 @@
 
         .footer-heart {
             position: absolute;
-            font-size: 30px;
-            opacity: 0.25;
+            font-size: 35px;
+            opacity: 0.3;
             animation: floatUp 6s linear infinite;
-            filter: drop-shadow(0 2px 4px rgba(255, 160, 122, 0.4));
+            filter: drop-shadow(0 3px 6px rgba(255, 105, 180, 0.5));
         }
 
         @keyframes floatUp {
             0% {
                 transform: translateY(0) rotate(0deg) scale(1);
-                opacity: 0.25;
+                opacity: 0.3;
             }
             50% {
-                opacity: 0.4;
-                transform: translateY(-60px) rotate(180deg) scale(1.2);
+                opacity: 0.5;
+                transform: translateY(-70px) rotate(180deg) scale(1.3);
             }
             100% {
-                transform: translateY(-120px) rotate(360deg) scale(0.8);
+                transform: translateY(-140px) rotate(360deg) scale(0.8);
                 opacity: 0;
             }
         }
@@ -508,20 +569,20 @@
 
         @media (max-width: 768px) {
             .content {
-                padding: 50px 35px;
-                font-size: 1.05em;
+                padding: 55px 40px;
+                font-size: 1.08em;
             }
             
             h1 {
-                font-size: 2.5em;
+                font-size: 2.8em;
             }
 
             .subtitle {
-                font-size: 1.2em;
+                font-size: 1.3em;
             }
 
             .decorative-element {
-                font-size: 40px;
+                font-size: 50px;
             }
 
             .snoopy-container {
@@ -530,7 +591,7 @@
             }
 
             .snoopy {
-                font-size: 60px;
+                font-size: 70px;
             }
         }
     </style>
@@ -549,7 +610,13 @@
         <span class="petal" style="left: 95%; animation-duration: 9s; animation-delay: 4.5s;">🌹</span>
         <span class="petal" style="left: 10%; animation-duration: 14s; animation-delay: 7s;">💝</span>
         <span class="petal" style="left: 50%; animation-duration: 10s; animation-delay: 3.5s;">⭐</span>
+        <span class="petal" style="left: 20%; animation-duration: 11s; animation-delay: 8s;">💗</span>
+        <span class="petal" style="left: 70%; animation-duration: 9s; animation-delay: 5.5s;">💓</span>
     </div>
+
+    <div class="shooting-star" style="top: 10%; left: 80%; animation-delay: 0s;"></div>
+    <div class="shooting-star" style="top: 30%; left: 20%; animation-delay: 3s;"></div>
+    <div class="shooting-star" style="top: 60%; left: 90%; animation-delay: 6s;"></div>
 
     <div class="snoopy-container">
         <div class="snoopy">🐕</div>
@@ -560,12 +627,12 @@
         <div class="heart-garland">
             <span>💕</span>
             <span>💖</span>
+            <span>💗</span>
+            <span>💓</span>
             <span>💕</span>
             <span>💖</span>
-            <span>💕</span>
-            <span>💖</span>
-            <span>💕</span>
-            <span>💖</span>
+            <span>💗</span>
+            <span>💓</span>
         </div>
 
         <div class="header">
@@ -573,7 +640,8 @@
                 <span style="left: 15%; top: 20%; animation-delay: 0s;">💕</span>
                 <span style="left: 85%; top: 30%; animation-delay: 1s;">💖</span>
                 <span style="left: 25%; top: 70%; animation-delay: 2s;">✨</span>
-                <span style="left: 75%; top: 60%; animation-delay: 1.5s;">💕</span>
+                <span style="left: 75%; top: 60%; animation-delay: 1.5s;">💗</span>
+                <span style="left: 50%; top: 45%; animation-delay: 0.7s;">💓</span>
             </div>
             <h1>Para Ti ❤️</h1>
             <p class="subtitle">Con todo mi corazón</p>
@@ -590,38 +658,39 @@
             <span class="decorative-element butterfly1">🦋</span>
             <span class="decorative-element butterfly2">🦋</span>
             
+            <span class="glitter" style="top: 100px; left: 150px; animation-delay: 0s;"></span>
+            <span class="glitter" style="top: 300px; right: 100px; animation-delay: 0.5s;"></span>
+            <span class="glitter" style="top: 500px; left: 200px; animation-delay: 1s;"></span>
+            <span class="glitter" style="top: 700px; right: 150px; animation-delay: 1.5s;"></span>
+            <span class="glitter" style="top: 200px; right: 250px; animation-delay: 0.3s;"></span>
+            <span class="glitter" style="top: 600px; left: 100px; animation-delay: 1.2s;"></span>
+            
             <p>
-                Bueno… ah pasado ya vario tiempo desde que te conocí. Un 23 de noviembre, exactamente a las 11:53, fue curioso, realmente ya han pasado dos años desde ese suceso, y es algo que me deja anonadado, ya que nunca creí que alguien estaría esa cantidad de tiempo. Creo que han pasado demasiadas cosas desde ese día, cosas que me gustaría recordar más a menudo, y cosas que realmente quisiera que nunca hubieran pasado.
+                Bueno… ha pasado ya vario tiempo desde que te conocí. Un 23 de noviembre, exactamente a las 11:53, fue curioso, realmente ya han pasado dos años desde ese suceso, y es algo que me deja anonadado, ya que nunca creí que alguien estaría esa cantidad de tiempo. Creo que han pasado demasiadas cosas desde ese día, cosas que me gustaría recordar más a menudo, y cosas que realmente quisiera que nunca hubieran pasado. Tantos recuerdos lindos que me habían hecho pensar en cuánto te amaba y en cuánto llegué a sentir por ti; era algo que no podía explicar, que simplemente sentía… ¿Pero? ¿Y cómo iba a sentir algo si realmente no te conocía? No tengo ni idea, fue algo que simplemente el tiempo hizo que sucediera. Una chica tan linda como tú, diciendo cosas tan cursis, era como un sueño para mí. Tenías todo aquello que alguna vez deseé; perfecta, tan linda como una margarita, con unos ojos bellos que iluminarían tu oscuridad en cualquier momento, palabras tan lindas que ablandaron mi corazón… ¿cómo podía negarme a lo que siempre deseé?
             </p>
 
             <div class="divider"></div>
             
             <p>
-                Tantos recuerdos lindos que me habían hecho pensar en el cuanto te amaba y en el cuanto llegue a sentir por ti; era algo que no podía explicar, que simplemente sentía… ¿Pero? Y como iba a sentir algo si realmente no te conocía. No tengo ni idea, fue algo que simplemente el tiempo hizo que sucediera. Una chica tan linda como tu, diciendo cosas tan cursis, era como un sueño para mi. Tenías todo aquello que alguna vez desee; perfecta, tan linda como una margarita, con unos ojos bellos que iluminarían tu obscuridad en cualquier momento, palabras tan lindas que ablandaron mi corazón… como podía negarme a lo que siempre desee?.
+                Hoy exactamente conocí a la persona que amé con todo mi ser, y por la cual hubiera sido capaz de dar hasta mi vida entera. Algunas veces llego a pensar en olvidarme de todo, pero a veces en las noches me quedo despierto, preguntándome "¿por qué no volver a esos días compartidos con ella, donde realmente sentía todo lo que decía?", pero sé que es algo imposible, no puedes cambiar el trayecto de la vida ni de las cosas, solo me queda agradecer por todo, porque siempre me hiciste una de las personas más felices del mundo, deseando poder sentir una vez más tu amor, que sepas que yo te amé tanto que no había momento que no te sacara de mi cabeza… te amé tanto que solo eras tú en mi mente, en un momento sentí que sin ti no sabía qué era vivir.
             </p>
 
             <div class="divider"></div>
             
             <p>
-                Hoy exactamente conocí a la persona que amé con todo mi ser, y por la cual hubiera sido capaz de dar hasta mi vida entera. Algunas veces llego ah pensar en olvidarme de todo, pero a veces en las noches me quedo despierto, preguntándome "'¿por qué no volver a esos días compartidos con ella, donde realmente sentía todo lo que decía?", pero se que es algo imposible, no puedes cambiar el trayecto de la vida ni de las cosas, solo me queda agradecer por todo, porque siempre me hiciste una de las personas más felices del mundo, deseando poder sentir una vez más tu amor, que sepas que yo te ame tanto que no había momento que no te sacara de mi cabeza… te ame tanto que solo eras tu en mi mente, en un momento senti que sin ti no sabia que era vivir.
+                Ahora que ha pasado el tiempo has seguido siendo importante, ya no estando juntos, sino como algo diferente, pero eso no ha cambiado el hecho de aún guardar un poco de aprecio hacia tu persona, seguir teniendo algo de cariño hacia ti y eso nada ni nadie lo cambiará. Gracias por todo, siempre serás la chica que deseé con todo mi corazón, y que el destino decidió separar. Espero que seas feliz durante el tiempo que queda, que disfrutes al máximo de todo aquello que te rodea, que te hace sonreír, que te hace sentir viva; disfruta de todo en esta vida, ya que nunca sabemos cuándo acabarán las cosas, solo te queda un buen sabor de boca, algo que pruebas y te gustaría repetir una y mil veces.
             </p>
 
             <div class="divider"></div>
             
             <p>
-                Ahora que ah pasado el tiempo haz seguido siendo importante, ya no estando juntos, si no como algo diferente, pero eso no ah cambiado el hecho de aun guardar un poco de aprecio hacia tu persona, seguir teniendo algo de cariño hacia ti y eso nada ni nadie lo cambiara. Gracias por todo, siempre seras la chica que desee con todo mi corazón, y que el destino decidió separar. Espero que seas feliz durante el tiempo que queda, que disfrutes al máximo de todo aquello que te rodea, que te hace sonreir, que te hace sentir viva; disfruta de todo en esta vida, ya que nunca sabemos cuando acabaran las cosas, solo te queda un buen sabor de boca, algo que pruebas y te gustaría repetir una y mil veces.
+                Te amé desde el primer instante, y aunque hoy el camino parezca llevarnos por rumbos distintos, no hay un solo segundo que no agradezca por haberte tenido en mi vida. Gracias por cada risa, cada abrazo, cada mirada que me hizo sentir en casa. Si este es el final de nuestro capítulo, quiero que sepas que me voy con el corazón lleno, no de tristeza, sino de gratitud por todo lo que fuimos. Siempre serás una parte hermosa de mi historia. Quedarás como una pequeña parte de mi vida, felicidad, buenos sentimientos, y sobre todo, alguien importante para mí.
             </p>
 
             <div class="divider"></div>
             
             <p>
-                Te amé desde el primer instante, y aunque hoy el camino parezca llevarnos por rumbos distintos, no hay un solo segundo que no agradezca por haberte tenido en mi vida. Gracias por cada risa, cada abrazo, cada mirada que me hizo sentir en casa. Si este es el final de nuestro capítulo, quiero que sepas que me voy con el corazón lleno, no de tristeza, sino de gratitud por todo lo que fuimos. Siempre serás una parte hermosa de mi historia. Quedaras como una pequeña parte de mi vida, felicidad, buenos sentimientos, y sobre todo, alguien importante para mi.
-            </p>
-
-            <div class="divider"></div>
-            
-            <p>
-                Cuidate mucho, ignora las palabras que pueden herirte, siempre ve hacia delante y mejora todo. Eres única, inteligente y muy brillante. Eres una persona increíble, de esas que no se olvidan, de esas que dejan huella aunque el tiempo pase. Y si alguna vez dudas de ti, quiero que recuerdes esto: tú puedes lograr absolutamente todo lo que te propongas. Tienes la inteligencia, el corazón y la determinación para conquistar cualquier meta, cualquier sueño, cualquier cielo que quieras alcanzar. No lo digo por cariño, lo digo porque lo he visto en ti, porque lo he sentido en cada paso que diste mientras compartíamos este pedacito de vida.
+                Cuídate mucho, ignora las palabras que pueden herirte, siempre ve hacia adelante y mejora todo. Eres única, inteligente y muy brillante. Eres una persona increíble, de esas que no se olvidan, de esas que dejan huella aunque el tiempo pase. Y si alguna vez dudas de ti, quiero que recuerdes esto: tú puedes lograr absolutamente todo lo que te propongas. Tienes la inteligencia, el corazón y la determinación para conquistar cualquier meta, cualquier sueño, cualquier cielo que quieras alcanzar. No lo digo por cariño, lo digo porque lo he visto en ti, porque lo he sentido en cada paso que diste mientras compartíamos este pedacito de vida.
             </p>
 
             <div class="divider"></div>
@@ -633,19 +702,19 @@
             <div class="divider"></div>
             
             <p>
-                Este día solo quiero agradecer, y como tal demostrar que tan agradecido estoy, por lo cual hago esto. En su tiempo me ayudaste bastante, tanto que no sabia ni como agradecerlo… pero hoy me doy cuenta que mi deuda contigo esta saldada… no te debo nada, ni tu a mi, por eso quizás tome la decisión de tomar un camino donde ya no haya un "tu y yo", pero al final del día, eso lo decide el destino y el tiempo.
+                Este día solo quiero agradecer, y como tal demostrar qué tan agradecido estoy, por lo cual hago esto. En su tiempo me ayudaste bastante, tanto que no sabía ni cómo agradecerlo… pero hoy me doy cuenta que mi deuda contigo está saldada… no te debo nada, ni tú a mí, por eso quizás tomé la decisión de tomar un camino donde ya no haya un "tú y yo", pero al final del día, eso lo decide el destino y el tiempo.
             </p>
 
             <div class="divider"></div>
             
             <p>
-                Para mi quizás darnos una oportunidad donde no pueda pensar en ti como lo hacia antes es un acto de amor. Dejar aquella persona que amé con todo mi corazón, al final dejarla ir, quizás es lo mejor para ambos… Sabes que no soy distinto a los demás después de todo… A pesar de eso, aun recuerdo esas veces en las que soñé contigo, sueños que parecían raros, pero a la vez tiernos, cuando estaba contigo todo mi mundo cobraba sentido, pero con el tiempo me di cuenta que tu mundo no es uno en el cual pueda vivir.
+                Para mí quizás darnos una oportunidad donde no pueda pensar en ti como lo hacía antes es un acto de amor. Dejar aquella persona que amé con todo mi corazón, al final dejarla ir, quizás es lo mejor para ambos… Sabes que no soy distinto a los demás después de todo… A pesar de eso, aún recuerdo esas veces en las que soñé contigo, sueños que parecían raros, pero a la vez tiernos, cuando estaba contigo todo mi mundo cobraba sentido, pero con el tiempo me di cuenta que tu mundo no es uno en el cual pueda vivir.
             </p>
 
             <div class="divider"></div>
             
             <p>
-                Intente que nos llevemos bien una ultima vez, y a veces siento eso, porque se que estoy siendo egoísta al no dejarte ir, porque debo empezar una parte donde no te recuerde a cada paso que doy. El tiempo me esta enseñando ah dejar ir las cosas que amo, y entre eso, estas tu, solo agradezo por todo el tiempo que vivimos juntos, todas las aventuras que vivi a tu lado son parte de mi mente y recuerdos que conservare por siempre en parte de mi memoria. Hoy solo agradezo por todo.
+                Intenté que nos llevemos bien una última vez, y a veces siento eso, porque sé que estoy siendo egoísta al no dejarte ir, porque debo empezar una parte donde no te recuerde a cada paso que doy. El tiempo me está enseñando a dejar ir las cosas que amo, y entre eso, estás tú, solo agradezco por todo el tiempo que vivimos juntos, todas las aventuras que viví a tu lado son parte de mi mente y recuerdos que conservaré por siempre en parte de mi memoria. Hoy solo agradezco por todo.
             </p>
 
             <div class="divider"></div>
@@ -657,12 +726,18 @@
             <div class="divider"></div>
             
             <p>
-                El amor no siempre se refleja en las palabras, pero aquí va todo el mio, el ultimo poco que quedaba en mi corazón por ti; Este será quizás mi ultimo acto de amor hacia ti. Gracias por esos esplendidos dos años Maleny, no se que habría hecho sin ti.
+                Y aunque no estoy seguro qué depara la vida, ni un destino, espero seas feliz de acá en adelante, porque no estoy seguro qué va a pasar con ambos. Mi apego por ti fue tan grande que a pesar de todo lo que ha sucedido, aún te llevo en mi mente, recordándote cada momento que puedo, pensando si te encuentras bien, supongo que ahí se ve reflejado lo mucho que me importas y lo mucho que te amo…, solo quiero que sea el destino y Diosito quienes decidan qué pasará con ambos, si cada quien tomará su camino, o simplemente seguiremos estando en contacto. Mientras se decide eso, sé feliz, quizás esta sea la última carta para ti, pero quiero que sepas que va con todo el amor del mundo, que eres y serás lo más importante de mi vida, que siempre serás la única chica con la que imaginé todo, una vida contigo, y cosas similares. Sé feliz niña, recuerda que te perdono por todo, y espero que tú también conmigo. Te amo.
             </p>
 
             <div class="divider"></div>
             
-            <p style="text-align: center; font-style: italic; font-size: 1.3em; color: #ff6b6b; margin-top: 40px;">
+            <p>
+                El amor no siempre se refleja en las palabras; sin embargo… acá está todo el mío. Este será quizás mi último acto de amor hacia ti. Gracias por esos espléndidos dos años Maleny, no sé qué habría hecho sin ti.
+            </p>
+
+            <div class="divider"></div>
+            
+            <p style="text-align: center; font-style: italic; font-size: 1.4em; color: #ff1493; margin-top: 45px; text-shadow: 2px 2px 6px rgba(255, 20, 147, 0.3);">
                 Con mucho Cariño: Alex 💕
             </p>
         </div>
@@ -671,8 +746,8 @@
             <div class="footer-hearts">
                 <span class="footer-heart">💕</span>
                 <span class="footer-heart">💖</span>
-                <span class="footer-heart">💕</span>
-                <span class="footer-heart">💖</span>
+                <span class="footer-heart">💗</span>
+                <span class="footer-heart">💓</span>
                 <span class="footer-heart">💕</span>
                 <span class="footer-heart">💖</span>
             </div>
